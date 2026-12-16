@@ -1,0 +1,18 @@
+# STS / Eclipse workspace
+.metadata/
+Servers/
+
+# Maven build output
+target/
+
+# Java compiled files
+*.class
+
+# Local server configuration
+context.xml
+
+# Logs
+*.log
+
+# Uploaded files
+upload/
