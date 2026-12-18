@@ -17,9 +17,15 @@
 	
 	<body>
 		<form>
-			<input type="hidden" name="deptno" value=${ vo.deptno } />
 			<table border="1">
 				<caption>:::부서수정:::</caption>
+				<tr>
+					<th>부서번호</th>
+					<td>
+						<input type="hidden" name="deptno" value=${ vo.deptno } />
+						${ vo.deptno }
+					</td>
+				</tr>
 				<tr>
 					<th>부서이름</th>
 					<td>
