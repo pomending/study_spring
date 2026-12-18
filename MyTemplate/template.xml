@@ -1,0 +1,7 @@
+<template>
+	<descriptor id="local.kh.mvc.mybatis.flat" name="Spring MVC My Template" kind="template" version="2.0.0" >
+		<description>Spring MVC, JSP, MyBatis, DBCP and Oracle JDBC for Tomcat 9</description>
+	</descriptor>
+	<project path="."/>
+	<json path="wizard.json"/>
+</template>

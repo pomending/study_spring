@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="s">
+
+	<select id="student_list" resultType="student">
+		select * from sungtb
+	</select>
+	
+	<select id="student_one" resultType="student">
+		select * from sungtb where no = #{no}
+	</select>
+	
+	<insert id="student_insert" parameterType="student">
+		insert into sungtb values( seq_sungtb_no.nextVal, #{name}, #{kor}, #{eng}, #{mat} )
+	</insert>
+	
+	<update id="student_update" parameterType="student">
+		update sungtb set name = #{name}, kor = #{kor}, eng = #{eng}, mat = #{mat} where no = #{no}
+	</update>
+	
+	<delete id="student_delete" parameterType="int">
+		delete from sungtb where no = #{no}
+	</delete>
+
+</mapper>
+
+
+
+
+
+
+
+
+
+
+
+

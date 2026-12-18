@@ -1,0 +1,27 @@
+{
+  "info": {
+    "elements": {
+      "element": [
+        {
+          "name": "topLevelPackage",
+          "description": "Base package (example: com.kh.student)",
+          "type": "java.lang.String",
+          "page": 0,
+          "required": true,
+          "pattern": "[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*",
+          "replaceKind": "topLevelPackage"
+        }
+      ]
+    },
+    "topLevelPackage": "com.kh.template",
+    "projectName": "MyTemplate",
+    "pages": {
+      "page": [
+        {
+          "order": 0,
+          "description": "Project Settings"
+        }
+      ]
+    }
+  }
+}
