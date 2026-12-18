@@ -6,5 +6,9 @@
 	<bean id="dept_daoBean" class="dao.DeptDAO">
 		<property name="sqlSession" ref="sqlSessionBean" />
 	</bean>
+	
+	<bean id="member_daoBean" class="dao.MemberDAO">
+		<constructor-arg ref="sqlSessionBean" />
+	</bean>
 		
 </beans>

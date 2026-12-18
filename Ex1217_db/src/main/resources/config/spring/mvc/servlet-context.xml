@@ -28,4 +28,8 @@
 		<beans:constructor-arg ref="dept_daoBean" />
 	</beans:bean>
 	
+	<beans:bean class="controller.MemberController">
+		<beans:constructor-arg ref="member_daoBean" />
+	</beans:bean>
+	
 </beans:beans>
