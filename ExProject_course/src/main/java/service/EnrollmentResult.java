@@ -5,6 +5,5 @@ public enum EnrollmentResult {
     COURSE_NOT_FOUND,
     COURSE_FULL,
     COURSE_ENDED,
-    ALREADY_ENROLLED,
-    STUDENT_NOT_FOUND
+    ALREADY_ENROLLED
 }

@@ -15,7 +15,7 @@ public class CourseController {
 		this.courseDAO = courseDAO;
 	}
 	
-	@RequestMapping(value = {"/", "course_list.do"})
+	@RequestMapping(value = {"/", "/course_list.do"})
 	public String courseList(Model model) {
 		model.addAttribute("list", courseDAO.courseList());
 		return "course/course_list";

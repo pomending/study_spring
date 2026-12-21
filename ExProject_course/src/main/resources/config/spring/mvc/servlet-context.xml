@@ -25,4 +25,8 @@
 		<beans:constructor-arg ref="course_DaoBean" />
 	</beans:bean>
 	
+	<beans:bean class="com.kh.course.EnrollmentController">
+		<beans:constructor-arg ref="enrollmentService" />
+	</beans:bean>
+	
 </beans:beans>

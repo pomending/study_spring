@@ -2,9 +2,15 @@ package vo;
 
 public class CourseVO {
 	
-	private int courseId, teacherId, maxStudents, presentStudents;
+	private int courseId, teacherId, maxStudents, presentStudents, ended;
 	private String courseName, startDate, endDate, teacherName;
 	
+	public int getEnded() {
+		return ended;
+	}
+	public void setEnded(int ended) {
+		this.ended = ended;
+	}
 	public String getTeacherName() {
 		return teacherName;
 	}

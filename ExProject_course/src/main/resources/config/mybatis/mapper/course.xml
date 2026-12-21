@@ -11,6 +11,17 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 		join teacher t on c.teacher_id = t.teacher_id
 	</select>
 	
+	<select id="course_one" resultType="course" parameterType="int">
+		select max_students, present_students, 
+			case 
+				when end_date &lt; trunc(SYSDATE) 
+				then 1 
+				else 0 
+			end as ended
+		from course 
+		where course_id = #{courseId}
+	</select>
+	
 	<update id="course_regi" parameterType="int">
 		update course set present_students = present_students + 1 
 		where course_id = #{courseId}
