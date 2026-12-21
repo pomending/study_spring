@@ -4,22 +4,37 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="c">
 
-	<select id="course_list" resultType="course">
+	<sql id="ended">
+		case 
+			when c.end_date &lt; trunc(SYSDATE) 
+			then 1 
+			else 0 
+		end as ended
+	</sql>
+	
+	<sql id="course_base">
 		select c.course_id, c.course_name, t.teacher_name, c.start_date,
-				c.end_date, c.max_students, c.present_students
+				c.end_date, c.max_students, c.present_students,
+				<include refid="ended" />
 		from course c
 		join teacher t on c.teacher_id = t.teacher_id
+	</sql>
+	
+	<select id="course_list" resultType="course">
+		<include refid="course_base" />
 	</select>
 	
 	<select id="course_one" resultType="course" parameterType="int">
 		select max_students, present_students, 
-			case 
-				when end_date &lt; trunc(SYSDATE) 
-				then 1 
-				else 0 
-			end as ended
-		from course 
+			<include refid="ended" />
+		from course c
 		where course_id = #{courseId}
+	</select>
+	
+	<select id="course_student" parameterType="int" resultType="course">
+		<include refid="course_base" />
+		join enrollment e on e.course_id = c.course_id
+		where e.student_id = #{studentId}
 	</select>
 	
 	<update id="course_regi" parameterType="int">

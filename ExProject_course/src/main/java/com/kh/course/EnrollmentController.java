@@ -1,9 +1,11 @@
 package com.kh.course;
 
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import service.EnrollmentException;
 import service.EnrollmentService;
 import vo.EnrollmentVO;
 
@@ -19,7 +21,17 @@ public class EnrollmentController {
 	@RequestMapping("/enrollment.do")
 	@ResponseBody
 	public String enrollment( EnrollmentVO vo ) {
-		return enrollmentService.enrollment(vo).name();
+		try {
+			return enrollmentService.enrollment(vo).name();
+		} catch (EnrollmentException e) {
+			return e.getResult().name();
+		}
+	}
+	
+	@RequestMapping("/enrollment_student.do")
+	public String enrollmentStudent(Model model, int studentId) {
+		model.addAttribute("list", enrollmentService.courseStudent(studentId));
+		return "enrollment/enrollment_list";
 	}
 
 }

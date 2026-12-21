@@ -39,6 +39,18 @@
 				}
 				
 			}
+			
+			function find(){
+				
+				let studentId = document.getElementById("studentId").value;
+				if(studentId === ''){
+					alert('학생 번호를 입력하세요');
+					return;
+				}
+				
+				location.href='enrollment_student.do?studentId='+studentId;
+				
+			}
 		</script>
 	</head>
 	
@@ -76,5 +88,9 @@
 			</tr>
 			</c:forEach>
 		</table>
+		<div>
+			학생 번호 : <input id="studentId" />
+			<input type="button" value="학생의 강의 조회" onclick="find()" />
+		</div>
 	</body>
 </html>

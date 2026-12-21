@@ -1,5 +1,8 @@
 package service;
 
+import java.util.List;
+
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.RequestMapping;
 
@@ -26,16 +29,25 @@ public class EnrollmentServiceImpl implements EnrollmentService {
 		if( res1 == 0 ) {
 			CourseVO course = courseDAO.courseOne(vo.getCourseId());
 			if( course == null ) {
-				return EnrollmentResult.COURSE_NOT_FOUND;
+				throw new EnrollmentException(EnrollmentResult.COURSE_NOT_FOUND);
 			}else if( course.getMaxStudents() == course.getPresentStudents() ) {
-				return EnrollmentResult.COURSE_FULL;
+				throw new EnrollmentException(EnrollmentResult.COURSE_FULL);
 			}else if( course.getEnded() == 1 ) {
-				return EnrollmentResult.COURSE_ENDED;
+				throw new EnrollmentException(EnrollmentResult.COURSE_ENDED);
 			}
 		}else {
-			enrollmentDAO.enrollmentInsert(vo);
+			try {
+				enrollmentDAO.enrollmentInsert(vo);
+			} catch (DuplicateKeyException e) {
+				throw new EnrollmentException(EnrollmentResult.ALREADY_ENROLLED);
+			}
 		}
 		return EnrollmentResult.SUCCESS;
+	}
+	
+	@Override
+	public List<CourseVO> courseStudent(int studentId) {
+		return courseDAO.courseStudent(studentId);
 	}
 
 }
