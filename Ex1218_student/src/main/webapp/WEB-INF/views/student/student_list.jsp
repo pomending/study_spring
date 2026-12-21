@@ -25,7 +25,7 @@
 					
 					let res = xhr.responseText;
 					
-					if( res === 'yes' ){
+					if( res === '네' ){
 						alert('삭제 성공');
 						location.href="student_list.do"
 					}else{

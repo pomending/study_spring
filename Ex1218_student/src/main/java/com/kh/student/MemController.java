@@ -34,10 +34,12 @@ public class MemController {
 		return "redirect:member_list.do";
 	}
 	
-	@RequestMapping("/member_delete.do")
+	//produces : ajax사용시 return값에 한글이 있을 경우 깨지지 않도록 하는 속성
+	@RequestMapping( value="/member_delete.do", 
+					 produces = "application/json;charset=UTF-8" )
 	@ResponseBody
 	public String memberDelete(int idx) {
-		return memberDAO.memberDelete(idx) == 1 ? "yes" : "no";
+		return memberDAO.memberDelete(idx) == 1 ? "네" : "아니오";
 	}
 	
 	@RequestMapping("/member_update_form.do")

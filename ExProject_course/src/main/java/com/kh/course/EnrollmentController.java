@@ -19,8 +19,8 @@ public class EnrollmentController {
 	
 	@RequestMapping("/enrollment.do")
 	@ResponseBody
-	public EnrollmentResult enrollment( EnrollmentVO vo ) {
-		return enrollmentService.enrollment(vo);
+	public String enrollment( EnrollmentVO vo ) {
+		return enrollmentService.enrollment(vo).name();
 	}
 
 }
