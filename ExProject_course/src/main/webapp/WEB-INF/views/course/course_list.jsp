@@ -20,6 +20,7 @@
 				<th>종료일</th>
 				<th>수강 정원</th>
 				<th>현재 인원</th>
+				<th>수강 신청</th>
 			</tr>
 			<c:forEach var="vo" items="${ list }">
 			<tr>
@@ -33,6 +34,9 @@
 				</td>
 				<td>${ vo.maxStudents }</td>
 				<td>${ vo.presentStudents }</td>
+				<td>
+					<input type="button" value="수강신청" onclick="location.href='course_regi_form.do?courseId=${ vo.courseId }'" />
+				</td>
 			</tr>
 			</c:forEach>
 		</table>

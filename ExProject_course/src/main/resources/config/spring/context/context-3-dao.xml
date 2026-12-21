@@ -7,4 +7,8 @@
 		<constructor-arg ref="sqlSessionBean" />
 	</bean>
 	
+	<bean id="enrollment_DaoBean" class="dao.EnrollmentDAO">
+		<constructor-arg ref="sqlSessionBean" />
+	</bean>
+	
 </beans>
