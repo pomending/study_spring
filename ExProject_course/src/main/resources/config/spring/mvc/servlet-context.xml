@@ -21,6 +21,8 @@
 		<beans:property name="suffix" value=".jsp" />
 	</beans:bean>
 	
-	
+	<beans:bean class="com.kh.course.CourseController">
+		<beans:constructor-arg ref="course_DaoBean" />
+	</beans:bean>
 	
 </beans:beans>

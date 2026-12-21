@@ -10,10 +10,10 @@
 	</settings>
 	
 	<typeAliases>
-		<typeAlias type="vo.TeacherVO" alias="teacher"/>
+		<typeAlias type="vo.CourseVO" alias="course"/>
 	</typeAliases>
 	
 	<mappers>
-		<mapper resource="config/mybatis/mapper/teacher.xml" />
+		<mapper resource="config/mybatis/mapper/course.xml" />
 	</mappers>
 </configuration>

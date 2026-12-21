@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="c">
+
+	<select id="course_list" resultType="course">
+		select c.course_id, c.course_name, t.teacher_name, c.start_date,
+				c.end_date, c.max_students, c.present_students
+		from course c
+		join teacher t on c.teacher_id = t.teacher_id
+	</select>
+	
+</mapper>
+
+
+
+
+
+
+
+
+
+
+
+
