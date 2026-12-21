@@ -25,4 +25,8 @@
 		<beans:property name="studentDAO" ref="student_daoBean" />
 	</beans:bean>
 	
+	<beans:bean class="com.kh.student.MemController">
+		<beans:constructor-arg ref="mem_daoBean"/>
+	</beans:bean>
+	
 </beans:beans>

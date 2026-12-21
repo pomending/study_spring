@@ -11,20 +11,23 @@ public class EnrollmentService {
 	EnrollmentDAO enrollmentDAO;
 	CourseDAO courseDAO;
 	
-	public void setCourseDAO(CourseDAO courseDAO) {
+	public EnrollmentService( 
+			EnrollmentDAO enrollmentDAO, CourseDAO courseDAO ) {
+		this.enrollmentDAO = enrollmentDAO;
 		this.courseDAO = courseDAO;
 	}
-	public void setEnrollmentDAO(EnrollmentDAO enrollmentDAO) {
-		this.enrollmentDAO = enrollmentDAO;
-	}
 	
-	@RequestMapping("/enrollment.do")
-	public String enrollment( EnrollmentVO vo ) {
-		int res = courseDAO.courseRegi(vo.getCourseId());
-		if( res == 1 ) {
-			enrollmentDAO.enrollmentInsert(vo);
+	public EnrollmentResult enrollment( EnrollmentVO vo ) {
+		int res1 = courseDAO.courseRegi(vo.getCourseId());
+		if( res1 == 0 ) {
+			return EnrollmentResult.COURSE_NOT_FOUND;
+		}else {
+			int res2 = enrollmentDAO.enrollmentInsert(vo);
+			if( res2 == 1 ) {
+				return EnrollmentResult.ALREADY_ENROLLED;
+			}
 		}
-		return "course/course_list";
+		return EnrollmentResult.SUCCESS;
 	}
 
 }

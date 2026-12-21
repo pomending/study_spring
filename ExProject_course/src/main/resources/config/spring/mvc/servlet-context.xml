@@ -25,9 +25,4 @@
 		<beans:constructor-arg ref="course_DaoBean" />
 	</beans:bean>
 	
-	<beans:bean class="service.EnrollmentService">
-		<beans:property name="courseDAO" ref="course_DaoBean" />
-		<beans:property name="enrollmentDAO" ref="enrollment_DaoBean" />
-	</beans:bean>
-	
 </beans:beans>

@@ -10,9 +10,11 @@
 	
 	<typeAliases>
 		<typeAlias type="vo.StudentVO" alias="student"/>
+		<typeAlias type="vo.MemberVO" alias="member"/>
 	</typeAliases>
 	
 	<mappers>
 		<mapper resource="config/mybatis/mapper/student.xml" />
+		<mapper resource="config/mybatis/mapper/member.xml" />
 	</mappers>
 </configuration>

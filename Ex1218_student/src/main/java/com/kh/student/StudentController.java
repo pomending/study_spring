@@ -17,7 +17,7 @@ public class StudentController {
 		this.studentDAO = studentDAO;
 	}
 	
-	@RequestMapping( value= {"/", "/student_list.do"} )
+	@RequestMapping( "/student_list.do" )
 	public String studentList( Model model ) {
 		model.addAttribute("list", studentDAO.selectList());
 		return "student/student_list";

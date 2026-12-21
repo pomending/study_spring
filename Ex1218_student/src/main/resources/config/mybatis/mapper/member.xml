@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="m">
+
+	<select id="member_list" resultType="member">
+		select * from member
+	</select>
+	
+	<select id="member_one" resultType="member">
+		select * from member where idx = #{idx}
+	</select>
+	
+	<insert id="member_insert" parameterType="member">
+		insert into member values( seq_member_idx.nextVal, #{name}, #{id}, #{pwd}, #{email}, #{addr} )
+	</insert>
+	
+	<update id="member_update" parameterType="member">
+		update member set name = #{name}, id = #{id}, pwd = #{pwd}, email = #{email}, addr = #{addr} where idx = #{idx}
+	</update>
+	
+	<delete id="member_delete" parameterType="int">
+		delete from member where idx = #{idx}
+	</delete>
+
+</mapper>
+
+
+
+
+
+
+
+
+
+
+
+
