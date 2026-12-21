@@ -20,7 +20,7 @@
 				
 				if( xhr.readyState === 4 && xhr.status === 200 ){
 					
-					if( xhr.responseText === 'yes' ){
+					if( xhr.responseText === '네' ){
 						alert('삭제 성공');
 					}else{
 						alert('삭제 실패');
