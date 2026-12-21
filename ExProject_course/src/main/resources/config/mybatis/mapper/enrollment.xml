@@ -5,7 +5,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 <mapper namespace="e">
 
 	<insert id="enrollment_insert" parameterType="enrollment">
-		insert into enrollment values ( #{studentId}, #{courseId} )
+		insert into enrollment ( student_id, course_id )
+		values ( #{studentId}, #{courseId} )
 	</insert>
 	
 </mapper>
