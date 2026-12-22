@@ -21,6 +21,9 @@
 		<beans:property name="suffix" value=".jsp" />
 	</beans:bean>
 	
+	<!-- Autowired사용을 위한 설정 -->
+	<context:annotation-config/>
+	
 	<beans:bean class="com.kh.visit.VisitController">
 		<beans:constructor-arg ref="visit_daoBean" />
 	</beans:bean>

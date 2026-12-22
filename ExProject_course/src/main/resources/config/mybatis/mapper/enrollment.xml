@@ -9,6 +9,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 		values ( #{studentId}, #{courseId} )
 	</insert>
 	
+	<delete id="enrollment_delete" parameterType="enrollment">
+		delete from enrollment where student_id = #{studentId} and course_id = #{courseId}
+	</delete>
+	
 </mapper>
 
 

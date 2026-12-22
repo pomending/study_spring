@@ -31,12 +31,25 @@
 					
 					if( xhr.responseText === 'yes' ){
 						alert("삭제 성공");
-						location.href="list.do";
+						location.href="list.do?page=${ page }";
 					}else{
 						alert("삭제 실패");
 					}
 					
 				}
+				
+			}
+			
+			function modify(f){
+				
+				if(f.pwd.value !== f.c_pwd.value){
+					alert("비번");
+					return;
+				}
+				
+				f.action = "modify_form.do";
+				f.method = "post";
+				f.submit();
 				
 			}
 		</script>
@@ -47,7 +60,7 @@
 			<h1>:::방명록:::</h1>
 			
 			<div align="center">
-				<input type="button" value="글쓰기" onclick="location.href='insert_form.do'" />
+				<input type="button" value="글쓰기" onclick="location.href='insert_form.do?page=${ empty param.page ? 1 : param.page }'" />
 			</div>
 			
 			<c:forEach var="vo" items="${ list }">
@@ -63,15 +76,19 @@
 			
 			<div>
 				<form>
+					<input type="hidden" name="page" value="${ empty param.page ? 1 : param.page }" />
 					<input type="hidden" name="idx" value="${ vo.idx }" />
 					<input type="hidden" name="pwd" value="${ vo.pwd }" />
 					비밀번호 <input type="password" name="c_pwd" />
-					<input type="button" value="수정" onclick="" />
+					<input type="button" value="수정" onclick="modify(this.form)" />
 					<input type="button" value="삭제" onclick="del(this.form)" />
 				</form>
 			</div>
 			
 			</c:forEach>
+			<div align="center">
+			${ pageMenu }
+			</div>
 		</div>
 	</body>
 </html>

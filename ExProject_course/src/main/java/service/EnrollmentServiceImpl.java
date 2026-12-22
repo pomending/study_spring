@@ -35,6 +35,7 @@ public class EnrollmentServiceImpl implements EnrollmentService {
 			}else if( course.getEnded() == 1 ) {
 				throw new EnrollmentException(EnrollmentResult.COURSE_ENDED);
 			}
+			throw new EnrollmentException(EnrollmentResult.RETRY_REQUIRED);
 		}else {
 			try {
 				enrollmentDAO.enrollmentInsert(vo);
@@ -59,17 +60,18 @@ public class EnrollmentServiceImpl implements EnrollmentService {
 			if( course == null ) {
 				throw new EnrollmentException(EnrollmentResult.COURSE_NOT_FOUND);
 			}else if( course.getPresentStudents() == 0 ) {
-				throw new EnrollmentException(EnrollmentResult.COURSE_EMPTY);
+				throw new EnrollmentException(EnrollmentResult.NOT_ENROLLED);
 			}else if( course.getEnded() == 1 ) {
 				throw new EnrollmentException(EnrollmentResult.COURSE_ENDED);
 			}
+			throw new EnrollmentException(EnrollmentResult.RETRY_REQUIRED);
 		}else {
 			int res2 = enrollmentDAO.enrollmentDelete(vo);
 			if( res2 == 0 ) {
 				throw new EnrollmentException(EnrollmentResult.NOT_ENROLLED);
 			}
 		}
-		return null;
+		return EnrollmentResult.SUCCESS;
 	}
 
 }

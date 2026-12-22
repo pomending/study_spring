@@ -68,10 +68,15 @@
 				<td>${ vo.maxStudents }</td>
 				<td>${ vo.presentStudents }</td>
 				<td>
-					<input type="button" value="수강취소" onclick="cancelEnrollment( ${ studentId }, ${vo.courseId} )" />
+					<input type="button" value="수강취소" onclick="cancelEnrollment( ${ studentId }, ${ vo.courseId } )" />
 				</td>
 			</tr>
 			</c:forEach>
+			<tr>
+				<td colspan="7" align="center">
+					<input type="button" value="전체목록으로" onclick="location.href='course_list.do'"/>
+				</td>
+			</tr>
 		</table>
 	</body>
 </html>

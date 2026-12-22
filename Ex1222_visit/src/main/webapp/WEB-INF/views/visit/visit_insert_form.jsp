@@ -41,7 +41,7 @@
 			비밀번호 : <input type="password" name="pwd" />
 			<div>
 				<input type="button" value="글쓰기" onclick="send(this.form)"/>
-				<input type="button" value="목록으로" onclick="location.href='list.do'" />
+				<input type="button" value="목록으로" onclick="location.href='list.do?page=${ empty param.page ? 1 : param.page }'" />
 			</div>
 		</form>
 	</body>
