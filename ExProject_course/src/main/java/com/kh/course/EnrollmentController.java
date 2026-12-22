@@ -31,7 +31,18 @@ public class EnrollmentController {
 	@RequestMapping("/enrollment_student.do")
 	public String enrollmentStudent(Model model, int studentId) {
 		model.addAttribute("list", enrollmentService.courseStudent(studentId));
+		model.addAttribute("studentId", studentId);
 		return "enrollment/enrollment_list";
+	}
+	
+	@RequestMapping("/cancel_enrollment.do")
+	@ResponseBody
+	public String cancelEnrollment( EnrollmentVO vo ) {
+		try {
+			return enrollmentService.cancelEnrollment(vo).name();
+		} catch (EnrollmentException e) {
+			return e.getResult().name();
+		}
 	}
 
 }

@@ -8,6 +8,39 @@
 	<head>
 		<meta charset="UTF-8">
 		<title>Insert title here</title>
+		<script src="/course/resources/js/httpRequest.js"></script>
+		<script>
+		
+			function cancelEnrollment(studentId, courseId){
+				
+				if(!confirm("정말로 취소하시겠습니까?")){
+					return;
+				}
+				
+				sendRequest("cancel_enrollment.do", 
+						"studentId=" + studentId + "&courseId=" + courseId, 
+						resultFn, "post");
+				
+			}
+			
+			function resultFn(){
+				
+				if( xhr.readyState === 4 && xhr.status === 200 ){
+					
+					let result = xhr.responseText;
+					if( result === 'SUCCESS' ){
+						alert('취소 성공');
+						location.href='enrollment_student.do?studentId='+${studentId};
+					}else{
+						alert(result);
+						return;
+					}
+					
+				}
+				
+			}
+		
+		</script>
 	</head>
 	
 	<body>
@@ -35,7 +68,7 @@
 				<td>${ vo.maxStudents }</td>
 				<td>${ vo.presentStudents }</td>
 				<td>
-					<input type="button" value="수강취소" onclick="delete( ${vo.courseId} )" />
+					<input type="button" value="수강취소" onclick="cancelEnrollment( ${ studentId }, ${vo.courseId} )" />
 				</td>
 			</tr>
 			</c:forEach>

@@ -15,5 +15,9 @@ public class EnrollmentDAO {
 	public int enrollmentInsert( EnrollmentVO vo ) {
 		return sqlSession.insert("e.enrollment_insert", vo);
 	}
+	
+	public int enrollmentDelete( EnrollmentVO vo ) {
+		return sqlSession.delete("e.enrollment_delete", vo);
+	}
 
 }

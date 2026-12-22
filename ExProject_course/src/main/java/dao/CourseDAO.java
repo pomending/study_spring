@@ -26,6 +26,10 @@ public class CourseDAO {
 		return sqlSession.update("c.course_regi", courseId);
 	}
 	
+	public int courseCancel(int courseId) {
+		return sqlSession.update("c.course_cancel", courseId);
+	}
+	
 	public List<CourseVO> courseStudent(int studentId) {
 		return sqlSession.selectList("c.course_student", studentId);
 	}

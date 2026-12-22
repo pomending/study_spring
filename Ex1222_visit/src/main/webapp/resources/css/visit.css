@@ -1,0 +1,90 @@
+@charset "UTF-8";
+
+#main_box {
+    width: 700px;
+    min-width: 700px;
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 25px;
+    background: #f5f7fa;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+#main_box h1 {
+    text-align: center;
+    color: #333;
+    font-size: 26px;
+    margin-bottom: 30px;
+}
+
+#main_box input[type="button"] {
+    padding: 8px 18px;
+    border: none;
+    border-radius: 5px;
+    background: #4169a1;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    margin: 3px;
+}
+
+#main_box input[type="button"]:hover {
+    background: #294c7c;
+}
+
+.visit_box {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 18px;
+    margin-top: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.type_content {
+    min-height: 100px;
+    padding: 15px;
+    box-sizing: border-box;
+    background: #f9fafc;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #333;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+}
+
+.type_name {
+    margin-top: 12px;
+    color: #4169a1;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.type_regdate {
+    margin-top: 6px;
+    color: #999;
+    font-size: 12px;
+}
+
+.visit_box form {
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px dashed #ddd;
+    text-align: right;
+}
+
+.visit_box input[type="password"] {
+    width: 110px;
+    padding: 7px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    outline: none;
+}
+
+.visit_box input[type="password"]:focus {
+    border-color: #4169a1;
+}

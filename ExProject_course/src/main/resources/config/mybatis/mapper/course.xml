@@ -44,6 +44,13 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 		and end_date >= TRUNC(SYSDATE)
 	</update>
 	
+	<update id="course_cancel" parameterType="int">
+		update course set present_students = present_students - 1
+		where course_id = #{courseId}
+		and present_students > 0
+		and end_date >= TRUNC(SYSDATE)
+	</update>
+	
 </mapper>
 
 

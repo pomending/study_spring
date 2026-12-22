@@ -49,5 +49,27 @@ public class EnrollmentServiceImpl implements EnrollmentService {
 	public List<CourseVO> courseStudent(int studentId) {
 		return courseDAO.courseStudent(studentId);
 	}
+	
+	@Override
+	@Transactional
+	public EnrollmentResult cancelEnrollment(EnrollmentVO vo) {
+		int res1 = courseDAO.courseCancel(vo.getCourseId());
+		if( res1 == 0 ) {
+			CourseVO course = courseDAO.courseOne(vo.getCourseId());
+			if( course == null ) {
+				throw new EnrollmentException(EnrollmentResult.COURSE_NOT_FOUND);
+			}else if( course.getPresentStudents() == 0 ) {
+				throw new EnrollmentException(EnrollmentResult.COURSE_EMPTY);
+			}else if( course.getEnded() == 1 ) {
+				throw new EnrollmentException(EnrollmentResult.COURSE_ENDED);
+			}
+		}else {
+			int res2 = enrollmentDAO.enrollmentDelete(vo);
+			if( res2 == 0 ) {
+				throw new EnrollmentException(EnrollmentResult.NOT_ENROLLED);
+			}
+		}
+		return null;
+	}
 
 }
