@@ -13,9 +13,9 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
-import common.Common;
-import common.Paging;
 import dao.VisitDAO;
+import util.Common;
+import util.Paging;
 import vo.VisitVO;
 
 @Controller
@@ -45,13 +45,15 @@ public class VisitController {
 				Integer.parseInt(page) : 1;
 		
 		int row_total = visitDAO.rowTotal();
+		
+		
+		
 		int start = ( nowPage - 1 ) * Common.Visit.BLOCKLIST + 1;
 		int end = start + Common.Visit.BLOCKLIST - 1;
 		
 		Map<String, Integer> map = new HashMap<String, Integer>();
 		map.put("start", start);
 		map.put("end", end);
-		
 		
 		String pageMenu = Paging.getPaging("list.do", 
 											nowPage, 
@@ -72,10 +74,10 @@ public class VisitController {
 	}
 	
 	@RequestMapping("/insert.do")
-	public String insert( VisitVO vo, String page ) {
+	public String insert( VisitVO vo ) {
 		vo.setIp(request.getRemoteAddr());
 		visitDAO.visitInsert(vo);
-		return "redirect:list.do?page=" + page;
+		return "redirect:list.do";
 	}
 	
 	@RequestMapping("/delete.do")
@@ -91,10 +93,10 @@ public class VisitController {
 	}
 	
 	@RequestMapping("/modify.do")
-	public String modify( VisitVO vo ) {
+	public String modify( VisitVO vo, String page ) {
 		vo.setIp(request.getRemoteAddr());
 		visitDAO.visitUpdate(vo);
-		return "redirect:list.do";
+		return "redirect:list.do?page=" + page;
 	}
 	
 }

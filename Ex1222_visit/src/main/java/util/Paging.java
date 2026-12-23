@@ -1,4 +1,4 @@
-package common;
+package util;
 /*
         nowPage:현재페이지
         rowTotal:전체데이터갯수

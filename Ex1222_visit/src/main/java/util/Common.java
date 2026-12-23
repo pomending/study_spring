@@ -1,4 +1,4 @@
-package common;
+package util;
 
 public class Common {
 	
@@ -9,11 +9,6 @@ public class Common {
 		
 		//페이지 메뉴의 수( < 1 2 3 > )
 		public final static int BLOCKPAGE = 3;
-	}
-	
-	public static class Notice{
-		//Common.Notice.BLOCKLIST
-		public final static int BLOCKLIST = 5;
 	}
 
 }

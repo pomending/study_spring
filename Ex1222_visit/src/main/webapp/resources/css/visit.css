@@ -84,7 +84,10 @@
     border-radius: 4px;
     outline: none;
 }
-
 .visit_box input[type="password"]:focus {
     border-color: #4169a1;
+}
+
+#main_box a{
+	text-decoration: none;
 }

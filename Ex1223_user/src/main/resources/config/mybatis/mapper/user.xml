@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="u">
+
+	<select id="user_list" resultType="user">
+		select * from myuser
+	</select>
+	
+	<select id="user_check_id" parameterType="String" resultType="user">
+		select * from myuser where id = #{id}
+	</select>
+	
+	<select id="user_check_nick" parameterType="String" resultType="int">
+		select count(*) from myuser where nickname = #{nickname}
+	</select>
+	
+	<insert id="user_insert" parameterType="user">
+		insert into myuser values(
+			seq_myuser_idx.nextVal, #{name}, #{nickname}, #{id}, #{pwd}
+		)
+	</insert>
+
+</mapper>
+
+
+
+
+
+
+
+
+
+
+
+

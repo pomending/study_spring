@@ -13,7 +13,7 @@
         }
       ]
     },
-    "topLevelPackage": "com.kh.template",
+    "topLevelPackage": "com.kh.myapp",
     "projectName": "MyTemplate",
     "pages": {
       "page": [
