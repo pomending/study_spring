@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import dao.UserDAO;
+import util.PwdSecurity;
 import vo.UserVO;
 
 @Controller
@@ -18,9 +19,11 @@ public class UserController {
 	HttpSession session;
 	
 	UserDAO userDAO;
+	PwdSecurity pwd_security;
 	
-	public UserController( UserDAO userDAO ) {
+	public UserController( UserDAO userDAO, PwdSecurity pwd_security ) {
 		this.userDAO = userDAO;
+		this.pwd_security = pwd_security;
 	}
 	
 	@RequestMapping(value= {"/", "/user_list.do"})
@@ -43,6 +46,7 @@ public class UserController {
 	
 	@RequestMapping("/signup.do")
 	public String signup( UserVO vo ) {
+		vo.setPwd(pwd_security.pwdEncoding(vo.getPwd()));
 		userDAO.insert(vo);
 		return "redirect:user_list.do";
 	}
@@ -67,17 +71,25 @@ public class UserController {
 	@RequestMapping("/login.do")
 	@ResponseBody
 	public String login( UserVO vo ) {
-		String resStr = "";
-		UserVO loginVO = userDAO.checkId(vo.getId());
-		if( loginVO == null ) {
+		String resStr = "yes";
+		int idx = 0;
+		UserVO user = userDAO.checkId(vo.getId());
+		if( user == null ) {
 			resStr = "no_id";
-		}else if( !vo.getPwd().equals(loginVO.getPwd()) ) {
+		}else if( !pwd_security.pwdDecoding( vo.getPwd(), user.getPwd() ) ) {
 			resStr = "wrong_pwd";
 		}else {
-			resStr = "yes";
-			session.setAttribute("user", loginVO);
+			idx = user.getIdx();
+			session.setAttribute("user", user);
+			session.setMaxInactiveInterval(3600);
 		}
-		return resStr;
+		return String.format("[{'resStr':'%s', 'idx':'%d'}]", resStr, idx);
+	}
+	
+	@RequestMapping("/user_view.do")
+	public String userView( Model model, int idx ) {
+		model.addAttribute("vo", userDAO.selectOne(idx));
+		return "user/user_view";
 	}
 	
 	@RequestMapping("/logout.do")

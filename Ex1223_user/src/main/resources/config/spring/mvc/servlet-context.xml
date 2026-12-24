@@ -26,6 +26,7 @@
 	
 	<beans:bean class="com.kh.user.UserController">
 		<beans:constructor-arg ref="user_daoBean" />
+		<beans:constructor-arg ref="pwd_securityBean" />
 	</beans:bean>
 	
 </beans:beans>

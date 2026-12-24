@@ -22,6 +22,10 @@ public class CourseDAO {
 		return sqlSession.selectOne("c.course_one", courseId);
 	}
 	
+	public CourseVO courseOneForUpdate(int courseId) {
+		return sqlSession.selectOne("c.course_one_for_update", courseId);
+	}
+	
 	public int courseRegi(int courseId) {
 		return sqlSession.update("c.course_regi", courseId);
 	}

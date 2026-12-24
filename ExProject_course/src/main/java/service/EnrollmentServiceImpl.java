@@ -24,17 +24,17 @@ public class EnrollmentServiceImpl implements EnrollmentService {
 	
 	@Override
 	@Transactional
-	public EnrollmentResult enrollment( EnrollmentVO vo ) {
+	public EnrollmentResult enrollment( EnrollmentVO vo, boolean allowWaiting ) {
+		CourseVO course = courseDAO.courseOneForUpdate(vo.getCourseId());
+		if( course == null ) {
+			throw new EnrollmentException(EnrollmentResult.COURSE_NOT_FOUND);
+		}else if( course.getMaxStudents() == course.getPresentStudents() ) {
+			throw new EnrollmentException(EnrollmentResult.COURSE_FULL);
+		}else if( course.getEnded() == 1 ) {
+			throw new EnrollmentException(EnrollmentResult.COURSE_ENDED);
+		}
 		int res1 = courseDAO.courseRegi(vo.getCourseId());
 		if( res1 == 0 ) {
-			CourseVO course = courseDAO.courseOne(vo.getCourseId());
-			if( course == null ) {
-				throw new EnrollmentException(EnrollmentResult.COURSE_NOT_FOUND);
-			}else if( course.getMaxStudents() == course.getPresentStudents() ) {
-				throw new EnrollmentException(EnrollmentResult.COURSE_FULL);
-			}else if( course.getEnded() == 1 ) {
-				throw new EnrollmentException(EnrollmentResult.COURSE_ENDED);
-			}
 			throw new EnrollmentException(EnrollmentResult.RETRY_REQUIRED);
 		}else {
 			try {

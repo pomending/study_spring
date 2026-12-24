@@ -18,6 +18,10 @@ public class UserDAO {
 		return sqlSession.selectList("u.user_list");
 	}
 	
+	public UserVO selectOne(int idx) {
+		return sqlSession.selectOne("u.user_one", idx);
+	}
+	
 	public UserVO checkId(String id) {
 		return sqlSession.selectOne("u.user_check_id", id);
 	}

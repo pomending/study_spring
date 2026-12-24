@@ -31,17 +31,16 @@
 				
 				if( xhr.readyState === 4 && xhr.status === 200 ){
 					
-					let data = xhr.responseText;
-					console.log(data);
-					if( data === 'no_id' ){
+					let data = eval(xhr.responseText);
+					if( data[0].resStr === 'no_id' ){
 						alert('아이디가 없어요');
 						return;
-					}else if( data === 'wrong_pwd' ){
+					}else if( data[0].resStr === 'wrong_pwd' ){
 						alert('비번이 틀렸어요');
 						return;
-					}else if( data === 'yes' ){
+					}else if( data[0].resStr === 'yes' ){
 						alert('로그인 성공');
-						location.href='user_list.do';
+						location.href='user_view.do?idx='+data[0].idx;
 					}
 					
 				}

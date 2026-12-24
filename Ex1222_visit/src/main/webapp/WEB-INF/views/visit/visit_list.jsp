@@ -10,47 +10,69 @@
 		<link rel="stylesheet" href="/visit/resources/css/visit.css" />
 		<script src="/visit/resources/js/httpRequest.js"></script>
 		<script>
-			function del(f){
+		
+			function checkPwd(f, callback){
+				
+				let c_pwd = f.c_pwd.value;
+				let idx = f.idx.value;
+				
+				if( c_pwd === '' ){
+					alert("비번을 입력");
+					return;
+				}
+				
+				sendRequest("pwd_chk.do", "idx=" + idx + "&pwd=" + encodeURIComponent(c_pwd) , 
+						
+					function(){
+					
+						if( xhr.readyState === 4 && xhr.status === 200 ){
+							
+							let data = eval(xhr.responseText);
+							
+							if( data[0].res === 'no' ){
+								alert('비밀번호 틀렸음');
+								return;
+							}
+							
+							if( data[0].res === 'yes' ){
+								callback(idx);
+							}
+							
+						}
+					
+					}, 
+					
+				"post");
+				
+			}
+			
+			function del(idx){
 				
 				if(!confirm("정말 삭제?")){
 					return;
 				}
 				
-				if(f.pwd.value !== f.c_pwd.value){
-					alert("비번");
-					return;
-				}
-				
-				sendRequest("delete.do", "idx=" + f.idx.value, resultFn, "post");
+				sendRequest('delete.do', 'idx=' + idx, resultDel, "post");
 				
 			}
 			
-			function resultFn(){
+			function resultDel(){
 				
 				if( xhr.readyState === 4 && xhr.status === 200 ){
 					
 					if( xhr.responseText === 'yes' ){
-						alert("삭제 성공");
-						location.href="list.do?page=${ page }";
+						alert('삭제 성공');
+						location.href='list.do?page=${page}';
 					}else{
-						alert("삭제 실패");
+						alert('삭제 실패');
 					}
 					
 				}
 				
 			}
 			
-			function modify(f){
-				
-				if(f.pwd.value !== f.c_pwd.value){
-					alert("비번");
-					return;
-				}
-				
-				f.action = "modify_form.do";
-				f.method = "post";
-				f.submit();
-				
+			function modify(idx){
+				location.href = 'modify_form.do?idx='+idx+'&page=${page}';
 			}
 		</script>
 	</head>
@@ -60,7 +82,7 @@
 			<h1>:::방명록:::</h1>
 			
 			<div align="center">
-				<input type="button" value="글쓰기" onclick="location.href='insert_form.do?page=${ empty param.page ? 1 : param.page }'" />
+				<input type="button" value="글쓰기" onclick="location.href='insert_form.do?page=${ page }'" />
 			</div>
 			
 			<c:forEach var="vo" items="${ list }">
@@ -76,12 +98,11 @@
 			
 			<div>
 				<form>
-					<input type="hidden" name="page" value="${ empty param.page ? 1 : param.page }" />
+					
 					<input type="hidden" name="idx" value="${ vo.idx }" />
-					<input type="hidden" name="pwd" value="${ vo.pwd }" />
 					비밀번호 <input type="password" name="c_pwd" />
-					<input type="button" value="수정" onclick="modify(this.form)" />
-					<input type="button" value="삭제" onclick="del(this.form)" />
+					<input type="button" value="수정" onclick="checkPwd(this.form, modify)" />
+					<input type="button" value="삭제" onclick="checkPwd(this.form, del)" />
 				</form>
 			</div>
 			

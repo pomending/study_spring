@@ -35,7 +35,14 @@
 			<tr>
 				<td>${ vo.idx }</td>
 				<td>${ vo.name }</td>
-				<td>${ vo.nickname }</td>
+				<td>
+				<c:if test="${ sessionScope.user.idx ne vo.idx }">
+					${ vo.nickname }
+				</c:if>
+				<c:if test="${ sessionScope.user.idx eq vo.idx }">
+					<a href="user_view.do?idx=${ vo.idx }">${ vo.nickname }</a>
+				</c:if>
+				</td>
 				<td>${ vo.id }</td>
 				<td>${ vo.pwd }</td>
 			</tr>

@@ -31,6 +31,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 		where course_id = #{courseId}
 	</select>
 	
+	<select id="course_one_for_update" parameterType="int">
+		select * from course where course_id = #{courseId} for update
+	</select>
+	
 	<select id="course_student" parameterType="int" resultType="course">
 		<include refid="course_base" />
 		join enrollment e on e.course_id = c.course_id

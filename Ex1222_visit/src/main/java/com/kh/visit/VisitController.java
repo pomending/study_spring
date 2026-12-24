@@ -8,6 +8,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -33,9 +34,11 @@ public class VisitController {
 	ServletContext app;
 	
 	VisitDAO visitDAO;
+	PasswordEncoder encoder;
 	
-	public VisitController( VisitDAO visitDAO ) {
+	public VisitController( VisitDAO visitDAO, PasswordEncoder encoder ) {
 		this.visitDAO = visitDAO;
+		this.encoder = encoder;
 	}
 	
 	@RequestMapping(value = {"/", "/list.do"})
@@ -45,8 +48,6 @@ public class VisitController {
 				Integer.parseInt(page) : 1;
 		
 		int row_total = visitDAO.rowTotal();
-		
-		
 		
 		int start = ( nowPage - 1 ) * Common.Visit.BLOCKLIST + 1;
 		int end = start + Common.Visit.BLOCKLIST - 1;
@@ -76,6 +77,7 @@ public class VisitController {
 	@RequestMapping("/insert.do")
 	public String insert( VisitVO vo ) {
 		vo.setIp(request.getRemoteAddr());
+		vo.setPwd(encoder.encode(vo.getPwd()));
 		visitDAO.visitInsert(vo);
 		return "redirect:list.do";
 	}
@@ -83,7 +85,16 @@ public class VisitController {
 	@RequestMapping("/delete.do")
 	@ResponseBody
 	public String delete( int idx ) {
+		VisitVO vo = visitDAO.selectOne(idx);
 		return visitDAO.visitDelete(idx) == 1 ? "yes" : "no";
+	}
+	
+	@RequestMapping("/pwd_chk.do")
+	@ResponseBody
+	public String pwdChk( VisitVO vo ) {
+		VisitVO visit = visitDAO.selectOne(vo.getIdx());
+		String res = encoder.matches( vo.getPwd(), visit.getPwd() ) ? "yes" : "no";
+		return String.format("[{'res':'%s', 'idx':'%d'}]", res, visit.getIdx() );
 	}
 	
 	@RequestMapping("/modify_form.do")
@@ -95,6 +106,7 @@ public class VisitController {
 	@RequestMapping("/modify.do")
 	public String modify( VisitVO vo, String page ) {
 		vo.setIp(request.getRemoteAddr());
+		vo.setPwd(encoder.encode(vo.getPwd()));
 		visitDAO.visitUpdate(vo);
 		return "redirect:list.do?page=" + page;
 	}

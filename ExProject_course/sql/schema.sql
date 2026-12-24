@@ -43,3 +43,34 @@ create table enrollment(
 	CONSTRAINT pk_enrollment 
 		PRIMARY KEY (student_id, course_id)
 );
+
+create sequence seq_waiting_no;
+
+alter table enrollment ADD(
+	status VARCHAR2(10) DEFAULT 'ENROLLED' not null,
+	waiting_no NUMBER(9) UNIQUE CHECK ( waiting_no > 0 )
+);
+
+alter table enrollment ADD CONSTRAINT
+	chk_enrollment_status
+		CHECK (
+			( status = 'ENROLLED' and waiting_no IS NULL )
+			or 
+			( status = 'WAITING' and waiting_no IS NOT NULL )
+		);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

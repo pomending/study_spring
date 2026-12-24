@@ -34,7 +34,7 @@
 	<body>
 		<form>
 			<input type="hidden" name="idx" value="${ vo.idx }" />
-			<input type="hidden" name="page" value="${ empty param.page ? 1 : param.page }" />
+			<input type="hidden" name="page" value="${ empty param.page ? 1 : param.page  }" />
 			<h2>:::글 수정:::</h2>
 			<div>
 				<textarea name="content" rows="5" cols="70" style="resize:none;" wrap="on">${ vo.content }</textarea>

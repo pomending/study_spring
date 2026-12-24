@@ -8,6 +8,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 		select * from myuser
 	</select>
 	
+	<select id="user_one" parameterType="int" resultType="user">
+		select * from myuser where idx = #{idx}
+	</select>
+	
 	<select id="user_check_id" parameterType="String" resultType="user">
 		select * from myuser where id = #{id}
 	</select>

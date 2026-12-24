@@ -24,8 +24,11 @@
 	<!-- Autowired사용을 위한 설정 -->
 	<context:annotation-config/>
 	
+	
+	
 	<beans:bean class="com.kh.visit.VisitController">
 		<beans:constructor-arg ref="visit_daoBean" />
+		<beans:constructor-arg ref="encoderBean" />
 	</beans:bean>
 	
 </beans:beans>
