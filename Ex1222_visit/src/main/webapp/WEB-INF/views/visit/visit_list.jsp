@@ -98,7 +98,6 @@
 			
 			<div>
 				<form>
-					
 					<input type="hidden" name="idx" value="${ vo.idx }" />
 					비밀번호 <input type="password" name="c_pwd" />
 					<input type="button" value="수정" onclick="checkPwd(this.form, modify)" />

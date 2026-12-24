@@ -3,7 +3,9 @@ package service;
 public enum EnrollmentResult {
 	SUCCESS,
     COURSE_NOT_FOUND,
-    COURSE_FULL,
+    CHECK_WAITING,
+    ALREADY_WAITING,
+    WAITING_SUCCESS,
     COURSE_ENDED,
     ALREADY_ENROLLED,
     NOT_ENROLLED,

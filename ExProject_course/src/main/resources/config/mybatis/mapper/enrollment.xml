@@ -4,9 +4,20 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="e">
 
+	<select id="enrollment_status" parameterType="enrollment" resultType="String">
+		select status 
+		from enrollment
+		where student_id = #{studentId} and course_id = #{courseId}
+	</select>
+
 	<insert id="enrollment_insert" parameterType="enrollment">
 		insert into enrollment ( student_id, course_id )
 		values ( #{studentId}, #{courseId} )
+	</insert>
+	
+	<insert id="enrollment_insert_waiting" parameterType="enrollment">
+		insert into enrollment ( student_id, course_id, status )
+		values ( #{studentId}, #{courseId}, 'WAITING' )
 	</insert>
 	
 	<delete id="enrollment_delete" parameterType="enrollment">

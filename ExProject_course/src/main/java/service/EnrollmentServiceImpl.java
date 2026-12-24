@@ -28,21 +28,33 @@ public class EnrollmentServiceImpl implements EnrollmentService {
 		CourseVO course = courseDAO.courseOneForUpdate(vo.getCourseId());
 		if( course == null ) {
 			throw new EnrollmentException(EnrollmentResult.COURSE_NOT_FOUND);
-		}else if( course.getMaxStudents() == course.getPresentStudents() ) {
-			throw new EnrollmentException(EnrollmentResult.COURSE_FULL);
-		}else if( course.getEnded() == 1 ) {
+		}
+		if( course.getEnded() == 1 ) {
 			throw new EnrollmentException(EnrollmentResult.COURSE_ENDED);
 		}
+		if( course.getMaxStudents() == course.getPresentStudents() ) {
+			String status = enrollmentDAO.enrollmentStatus(vo);
+			
+			if( status.equals("ENROLLED") ) {
+				throw new EnrollmentException(EnrollmentResult.ALREADY_ENROLLED);
+			}else if ( status.equals("WAITING") ) {
+				throw new EnrollmentException(EnrollmentResult.ALREADY_WAITING);
+			}
+			
+			if( !allowWaiting ) {
+				return EnrollmentResult.CHECK_WAITING;
+			}
+			
+			enrollmentDAO.enrollmentInsertWaiting(vo); // 아직 없음
+			return EnrollmentResult.WAITING_SUCCESS;
+			
+		}
 		int res1 = courseDAO.courseRegi(vo.getCourseId());
+		
 		if( res1 == 0 ) {
 			throw new EnrollmentException(EnrollmentResult.RETRY_REQUIRED);
-		}else {
-			try {
-				enrollmentDAO.enrollmentInsert(vo);
-			} catch (DuplicateKeyException e) {
-				throw new EnrollmentException(EnrollmentResult.ALREADY_ENROLLED);
-			}
 		}
+		
 		return EnrollmentResult.SUCCESS;
 	}
 	

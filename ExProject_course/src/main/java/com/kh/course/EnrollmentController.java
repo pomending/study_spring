@@ -22,7 +22,7 @@ public class EnrollmentController {
 	@ResponseBody
 	public String enrollment( EnrollmentVO vo ) {
 		try {
-			return enrollmentService.enrollment(vo).name();
+			return enrollmentService.enrollment(vo, false).name();
 		} catch (EnrollmentException e) {
 			return e.getResult().name();
 		}
