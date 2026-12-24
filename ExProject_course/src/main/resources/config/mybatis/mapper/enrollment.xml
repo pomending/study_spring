@@ -17,7 +17,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 	
 	<insert id="enrollment_insert_waiting" parameterType="enrollment">
 		insert into enrollment ( student_id, course_id, status )
-		values ( #{studentId}, #{courseId}, 'WAITING' )
+		values ( #{studentId}, #{courseId}, 'WAITING', seq_waiting_no.nextVal )
 	</insert>
 	
 	<delete id="enrollment_delete" parameterType="enrollment">

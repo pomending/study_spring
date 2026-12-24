@@ -32,14 +32,15 @@ public class EnrollmentServiceImpl implements EnrollmentService {
 		if( course.getEnded() == 1 ) {
 			throw new EnrollmentException(EnrollmentResult.COURSE_ENDED);
 		}
+		
+		String status = enrollmentDAO.enrollmentStatus(vo);
+		if( "ENROLLED".equals(status) ) {
+			throw new EnrollmentException(EnrollmentResult.ALREADY_ENROLLED);
+		}else if ( "WAITING".equals(status) ) {
+			throw new EnrollmentException(EnrollmentResult.ALREADY_WAITING);
+		}
+		
 		if( course.getMaxStudents() == course.getPresentStudents() ) {
-			String status = enrollmentDAO.enrollmentStatus(vo);
-			
-			if( status.equals("ENROLLED") ) {
-				throw new EnrollmentException(EnrollmentResult.ALREADY_ENROLLED);
-			}else if ( status.equals("WAITING") ) {
-				throw new EnrollmentException(EnrollmentResult.ALREADY_WAITING);
-			}
 			
 			if( !allowWaiting ) {
 				return EnrollmentResult.CHECK_WAITING;
@@ -54,7 +55,7 @@ public class EnrollmentServiceImpl implements EnrollmentService {
 		if( res1 == 0 ) {
 			throw new EnrollmentException(EnrollmentResult.RETRY_REQUIRED);
 		}
-		
+		enrollmentDAO.enrollmentInsert(vo);
 		return EnrollmentResult.SUCCESS;
 	}
 	
