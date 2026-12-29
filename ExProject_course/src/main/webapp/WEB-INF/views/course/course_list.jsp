@@ -16,43 +16,34 @@
 					alert('학생id를 입력하세요');
 					return;
 				}
+				let param = "studentId="+f.studentId.value+"&courseId="+f.courseId.value;
 				
-				sendRequest("enrollment.do", 
-					"studentId="+f.studentId.value+"&courseId="+f.courseId.value,
-					function(){
+				sendRequest("enrollment.do", param, resultEnrollment, "post");
+				
+				function resultEnrollment(){
 					
-						if( xhr.readyState === 4 && xhr.status === 200 ){
+					if( xhr.readyState === 4 && xhr.status === 200 ){
+						
+						let result = xhr.responseText;
+						
+						if( result === 'CHECK_WAITING' ){
 							
-							if( xhr.responseText === 'CHECK_WAITING' ){
-								
-								if(!confirm("정원이 모두 찼습니다. 대기하시겠습니까?")){
-									return;
-								}
-								
-								sendRequest("enrollment.do", 
-										"studentId="+f.studentId.value+"&courseId="+f.courseId.value+"&allowWaiting=true", 
+							if( confirm("정원이 모두 찼습니다. 대기하시겠습니까?") ){
+								sendRequest("enrollment.do", param+"&allowWaiting=true", 
 										resultEnrollment, "post");
-								
-							}else{
-								resultEnrollment();
 							}
+							return;
 							
 						}
-					}, "post");
-				
-			}
-			
-			function resultEnrollment(){
-				
-				if( xhr.readyState === 4 && xhr.status === 200 ){
-					
-					let result = xhr.responseText;
-					if( result === 'SUCCESS' ){
-						alert("등록 성공");
-						location.href="course_list.do"
-					}else{
+						
+						if( result === 'SUCCESS' ){
+							alert("등록 성공");
+							location.href="course_list.do";
+							return;
+						}
+						
 						alert(result);
-						return;
+						
 					}
 					
 				}

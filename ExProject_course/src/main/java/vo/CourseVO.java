@@ -3,8 +3,21 @@ package vo;
 public class CourseVO {
 	
 	private int courseId, teacherId, maxStudents, presentStudents, ended;
-	private String courseName, startDate, endDate, teacherName;
+	private String courseName, startDate, endDate, teacherName, status;
+	private Integer waitingRank;
 	
+	public String getStatus() {
+		return status;
+	}
+	public void setStatus(String status) {
+		this.status = status;
+	}
+	public Integer getWaitingRank() {
+		return waitingRank;
+	}
+	public void setWaitingRank(Integer waitingRank) {
+		this.waitingRank = waitingRank;
+	}
 	public int getEnded() {
 		return ended;
 	}
