@@ -82,8 +82,7 @@ public class VisitController {
 		vo.setIp(request.getRemoteAddr());
 		vo.setPwd(encoder.encode(vo.getPwd()));
 		
-		String webPath = "/resources/upload/";
-		String savePath = app.getRealPath(webPath);
+		String savePath = app.getRealPath(Common.WEB_PATH);
 		
 		System.out.println("절대경로 : " + savePath);
 		
@@ -117,7 +116,14 @@ public class VisitController {
 	@ResponseBody
 	public String delete( int idx ) {
 		VisitVO vo = visitDAO.selectOne(idx);
-		return visitDAO.visitDelete(idx) == 1 ? "yes" : "no";
+		int res = visitDAO.visitDelete(idx);
+		if( res == 1 ) {
+			File f = new File( app.getRealPath( Common.WEB_PATH ), vo.getFilename() );
+			if( f.exists() ) {
+				f.delete();
+			}
+		}
+		return res == 1 ? "yes" : "no";
 	}
 	
 	@RequestMapping("/pwd_chk.do")
@@ -135,10 +141,52 @@ public class VisitController {
 	}
 	
 	@RequestMapping("/modify.do")
-	public String modify( VisitVO vo, String page ) {
+	public String modify( VisitVO vo, String page, String ori_filename, String del_filename ) throws IllegalStateException, IOException {
 		vo.setIp(request.getRemoteAddr());
 		vo.setPwd(encoder.encode(vo.getPwd()));
-		visitDAO.visitUpdate(vo);
+		
+		//수정상황에서 파일 관리
+		String savePath = app.getRealPath(Common.WEB_PATH);
+		
+		//1.업로드 된 파일이 존재하는 경우(새로운 이미지로 교체)
+		MultipartFile photo = vo.getPhoto();
+		String filename = "no_file";
+		if( !photo.isEmpty() ) {
+			filename = photo.getOriginalFilename();
+			
+			File saveFile = new File(savePath, filename);
+			if( !saveFile.exists() ) {
+				saveFile.mkdirs();
+			}else {
+				long time = System.currentTimeMillis();
+				filename = String.format("%d_%s", time, filename);
+				saveFile = new File(savePath, filename);
+			}
+			
+			photo.transferTo(saveFile);
+			
+		}else if( !ori_filename.equals("no_file") ) {
+			filename = ori_filename;
+		}
+		
+		vo.setFilename(filename);
+		
+		int res = visitDAO.visitUpdate(vo);
+		
+		if( res == 1 ) {
+			
+			File del_file = new File( savePath, del_filename );
+			
+			//새 사진이 등록되었거나
+			//아무 사진도 등록하고 싶지 않은경우
+			if( !photo.isEmpty() || ori_filename.equals("no_file") ) {
+				if(del_file.exists()) {
+					del_file.delete();
+				}
+			}
+			
+		}
+		
 		return "redirect:list.do?page=" + page;
 	}
 	

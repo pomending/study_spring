@@ -2,6 +2,8 @@ package util;
 
 public class Common {
 	
+	public final static String WEB_PATH = "/resources/upload/";
+	
 	//게시판별 페이지 관리를 위한 내부클래스
 	public static class Visit{
 		//한 페이지에 보여줄 게시글 수 Common.Visit.BLOCKLIST

@@ -38,8 +38,8 @@
 				<textarea name="content" rows="5" cols="70" style="resize:none;" wrap="on"></textarea>
 			</div>
 			<div>
-			<span>파일첨부 : </span>
-			<input type="file" name="photo" />
+				<span>파일첨부 : </span>
+				<input type="file" name="photo" />
 			</div>
 			작성자 : <input name="name" />
 			비밀번호 : <input type="password" name="pwd" />
