@@ -1,5 +1,7 @@
 package com.kh.visit;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -13,6 +15,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.multipart.MultipartFile;
 
 import dao.VisitDAO;
 import util.Common;
@@ -75,9 +78,37 @@ public class VisitController {
 	}
 	
 	@RequestMapping("/insert.do")
-	public String insert( VisitVO vo ) {
+	public String insert( VisitVO vo ) throws IllegalStateException, IOException {
 		vo.setIp(request.getRemoteAddr());
 		vo.setPwd(encoder.encode(vo.getPwd()));
+		
+		String webPath = "/resources/upload/";
+		String savePath = app.getRealPath(webPath);
+		
+		System.out.println("절대경로 : " + savePath);
+		
+		//업로드 된 파일의 정보
+		MultipartFile photo = vo.getPhoto();
+		String filename = "no_file";
+		
+		if( !photo.isEmpty() ) {
+			filename = photo.getOriginalFilename();
+			File saveFile = new File(savePath, filename);
+			if( !saveFile.exists() ) {
+				saveFile.mkdirs();
+			}else {
+				//동일한 파일이 있을때 이름변경
+				long time = System.currentTimeMillis();
+				filename = String.format("%d_%s", time, filename);
+				saveFile = new File(savePath, filename);
+			}
+			
+			photo.transferTo(saveFile);
+			
+		}
+		
+		vo.setFilename(filename);
+		
 		visitDAO.visitInsert(vo);
 		return "redirect:list.do";
 	}

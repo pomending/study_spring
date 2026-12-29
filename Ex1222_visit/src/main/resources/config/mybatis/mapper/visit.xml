@@ -22,12 +22,12 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 	
 	<insert id="visit_insert" parameterType="visit">
 		insert into visit values(
-			seq_visit_idx.nextVal, #{name}, #{content}, #{pwd}, #{ip}, sysdate
+			seq_visit_idx.nextVal, #{name}, #{content}, #{pwd}, #{ip}, sysdate, #{filename}
 		)
 	</insert>
 	
 	<update id="visit_update" parameterType="visit">
-		update visit set name = #{name}, content = #{content}, pwd = #{pwd}, ip = #{ip}, regdate = sysdate where idx = #{idx}
+		update visit set name = #{name}, content = #{content}, pwd = #{pwd}, ip = #{ip}, regdate = sysdate, filename = #{filename} where idx = #{idx}
 	</update>
 	
 	<delete id="visit_delete" parameterType="int">

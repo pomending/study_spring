@@ -87,10 +87,16 @@
 			
 			<c:forEach var="vo" items="${ list }">
 			<div class="visit_box">
-				<div class="type_content">${ vo.content }</div>
+				<div class="type_content">${ vo.content }
+					<c:if test="${ vo.filename ne 'no_file' }">
+						<img src="/visit/resources/upload/${ vo.filename }" width="200" />
+					</c:if>
+				</div>
+				
 				<div class="type_name">
 					${ vo.name }(${ vo.ip })
 				</div>
+				
 				<div class="type_regdate">
 					작성일 : ${ vo.regdate }
 				</div>

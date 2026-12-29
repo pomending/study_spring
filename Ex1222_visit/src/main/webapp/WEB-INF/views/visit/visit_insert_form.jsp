@@ -32,10 +32,14 @@
 	</head>
 	
 	<body>
-		<form>
+		<form method="post" enctype="multipart/form-data">
 			<h2>:::새 글 작성:::</h2>
 			<div>
 				<textarea name="content" rows="5" cols="70" style="resize:none;" wrap="on"></textarea>
+			</div>
+			<div>
+			<span>파일첨부 : </span>
+			<input type="file" name="photo" />
 			</div>
 			작성자 : <input name="name" />
 			비밀번호 : <input type="password" name="pwd" />
