@@ -18,8 +18,27 @@
 				}
 				
 				sendRequest("enrollment.do", 
-						"studentId="+f.studentId.value+"&courseId="+f.courseId.value,
-						resultEnrollment, "post");
+					"studentId="+f.studentId.value+"&courseId="+f.courseId.value,
+					function(){
+					
+						if( xhr.readyState === 4 && xhr.status === 200 ){
+							
+							if( xhr.responseText === 'CHECK_WAITING' ){
+								
+								if(!confirm("정원이 모두 찼습니다. 대기하시겠습니까?")){
+									return;
+								}
+								
+								sendRequest("enrollment.do", 
+										"studentId="+f.studentId.value+"&courseId="+f.courseId.value+"&allowWaiting=true", 
+										resultEnrollment, "post");
+								
+							}else{
+								resultEnrollment();
+							}
+							
+						}
+					}, "post");
 				
 			}
 			

@@ -3,6 +3,7 @@ package com.kh.course;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import service.EnrollmentException;
@@ -20,9 +21,11 @@ public class EnrollmentController {
 	
 	@RequestMapping("/enrollment.do")
 	@ResponseBody
-	public String enrollment( EnrollmentVO vo ) {
+	public String enrollment( EnrollmentVO vo, 
+			@RequestParam( value="allowWaiting", defaultValue="false")
+			boolean allowWaiting ) {
 		try {
-			return enrollmentService.enrollment(vo, false).name();
+			return enrollmentService.enrollment(vo, allowWaiting).name();
 		} catch (EnrollmentException e) {
 			return e.getResult().name();
 		}
