@@ -6,26 +6,16 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
 	<sql id="ended">
 		case 
-			when c.end_date &lt; TRUNC(SYSDATE) 
+			when c.end_date &lt; trunc(SYSDATE) 
 			then 1 
 			else 0 
 		end as ended
 	</sql>
 	
-	<sql id="waiting_rank">
-		case
-			when status = 'WAITING'
-			then rank() over(
-				partition by c.course_id
-				order by e.waiting_no
-			)
-		end as waiting_rank
-	</sql>
-	
 	<sql id="course_base">
 		select c.course_id, c.course_name, t.teacher_name, c.start_date,
 				c.end_date, c.max_students, c.present_students,
-				<include refid="ended" />,
+				<include refid="ended" />
 		from course c
 		join teacher t on c.teacher_id = t.teacher_id
 	</sql>
@@ -41,17 +31,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 		where course_id = #{courseId}
 	</select>
 	
-	<select id="course_one_for_update" parameterType="int" resultType="course">
-		select max_students, present_students, 
-			<include refid="ended" />
-		from course c 
-		where course_id = #{courseId} 
-		for update
-	</select>
-	
 	<select id="course_student" parameterType="int" resultType="course">
-		<include refid="course_base" />,
-		<include refid="waiting_rank" />
+		<include refid="course_base" />
 		join enrollment e on e.course_id = c.course_id
 		where e.student_id = #{studentId}
 	</select>

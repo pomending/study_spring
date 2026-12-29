@@ -7,7 +7,7 @@ import vo.EnrollmentVO;
 
 public interface EnrollmentService {
 	
-	EnrollmentResult enrollment(EnrollmentVO vo, boolean allowWaiting);
+	EnrollmentResult enrollment(EnrollmentVO vo);
 	EnrollmentResult cancelEnrollment(EnrollmentVO vo);
 	List<CourseVO> courseStudent(int studentId);
 

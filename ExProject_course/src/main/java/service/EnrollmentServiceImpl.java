@@ -24,38 +24,25 @@ public class EnrollmentServiceImpl implements EnrollmentService {
 	
 	@Override
 	@Transactional
-	public EnrollmentResult enrollment( EnrollmentVO vo, boolean allowWaiting ) {
-		CourseVO course = courseDAO.courseOneForUpdate(vo.getCourseId());
-		if( course == null ) {
-			throw new EnrollmentException(EnrollmentResult.COURSE_NOT_FOUND);
-		}
-		if( course.getEnded() == 1 ) {
-			throw new EnrollmentException(EnrollmentResult.COURSE_ENDED);
-		}
-		
-		String status = enrollmentDAO.enrollmentStatus(vo);
-		if( "ENROLLED".equals(status) ) {
-			throw new EnrollmentException(EnrollmentResult.ALREADY_ENROLLED);
-		}else if ( "WAITING".equals(status) ) {
-			throw new EnrollmentException(EnrollmentResult.ALREADY_WAITING);
-		}
-		
-		if( course.getMaxStudents() == course.getPresentStudents() ) {
-			
-			if( !allowWaiting ) {
-				return EnrollmentResult.CHECK_WAITING;
-			}
-			
-			enrollmentDAO.enrollmentInsertWaiting(vo); // 아직 없음
-			return EnrollmentResult.WAITING_SUCCESS;
-			
-		}
+	public EnrollmentResult enrollment( EnrollmentVO vo ) {
 		int res1 = courseDAO.courseRegi(vo.getCourseId());
-		
 		if( res1 == 0 ) {
+			CourseVO course = courseDAO.courseOne(vo.getCourseId());
+			if( course == null ) {
+				throw new EnrollmentException(EnrollmentResult.COURSE_NOT_FOUND);
+			}else if( course.getMaxStudents() == course.getPresentStudents() ) {
+				throw new EnrollmentException(EnrollmentResult.COURSE_FULL);
+			}else if( course.getEnded() == 1 ) {
+				throw new EnrollmentException(EnrollmentResult.COURSE_ENDED);
+			}
 			throw new EnrollmentException(EnrollmentResult.RETRY_REQUIRED);
+		}else {
+			try {
+				enrollmentDAO.enrollmentInsert(vo);
+			} catch (DuplicateKeyException e) {
+				throw new EnrollmentException(EnrollmentResult.ALREADY_ENROLLED);
+			}
 		}
-		enrollmentDAO.enrollmentInsert(vo);
 		return EnrollmentResult.SUCCESS;
 	}
 	
