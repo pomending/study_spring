@@ -53,12 +53,12 @@ public class MailSendService {
 			mailHelper.setFrom(setFrom);
 			mailHelper.setTo(toMail);
 			mailHelper.setSubject(title);
-			mailHelper.setText(content, true); //true:<b>를 태그로 인식-위에 생성자 true랑 둘다 쓰면 됨
+			mailHelper.setText(content, true); //true:<b>를 태그로 인식 - 생성자 파라미터 true랑 둘다 쓰면 됨
 			
 			javaMailSender.send(mail);
 			
 		} catch (Exception e) {
-			
+			e.printStackTrace();
 		}
 		
 		return String.valueOf(authNumber);

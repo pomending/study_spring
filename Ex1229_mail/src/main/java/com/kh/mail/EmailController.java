@@ -25,5 +25,10 @@ public class EmailController {
 	public String mailCheck( String email ) {
 		return mss.joinEmail(email);
 	}
+	
+	@RequestMapping("/main_content.do")
+	public String main_content() {
+		return "main_content";
+	}
 
 }
