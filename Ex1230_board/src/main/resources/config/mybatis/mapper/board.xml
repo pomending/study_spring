@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="b">
+	
+	<sql id="board_search">
+	    <trim prefix="where" prefixOverrides="or|and">
+	        <if test="name != null">
+	            or name like '%' || #{name} || '%'
+	        </if>
+	        <if test="subject != null">
+	            or subject like '%' || #{subject} || '%'
+	        </if>
+	        <if test="content != null">
+	            or content like '%' || #{content} || '%'
+	        </if>
+	    </trim>
+	</sql>
+
+	<select id="board_list" resultType="board" parameterType="java.util.Map">
+		select * from (
+			select rank() over( order by ref DESC, step ASC ) no, b.* 
+			from ( select * from board
+			<include refid="board_search"/>
+			 ) b )
+		where no between #{start} and #{end}
+	</select>
+	
+	<select id="board_count" resultType="int" parameterType="java.util.Map">
+		select count(*) from board
+		<include refid="board_search"/>
+	</select>
+	
+	<select id="board_one" resultType="board" parameterType="int">
+		select * from board where idx = #{idx}
+	</select>
+	
+	<insert id="board_insert" parameterType="board">
+		insert into board values(
+			seq_board_idx.nextVal, #{name}, #{subject}, #{content}, #{pwd}, #{ip}, sysdate, 0, seq_board_idx.currVal, 0, 0, 0
+		)
+	</insert>
+	
+	<insert id="board_reply" parameterType="board">
+		insert into board values(
+			seq_board_idx.nextVal, #{name}, #{subject}, #{content}, #{pwd}, #{ip}, sysdate, 0, #{ref}, #{step}, #{depth}, 0
+		)
+	</insert>
+	
+	<update id="board_upd_readhit" parameterType="int">
+		update board set readhit = readhit + 1 where idx = #{idx}
+	</update>
+	
+	<update id="board_upd_step" parameterType="board">
+		update board set step = step + 1 where ref = #{ref} and step > #{step}
+	</update>
+	
+	<update id="board_update" parameterType="board">
+		update board set name = #{name}, subject = #{subject}, content = #{content}, pwd = #{pwd}, ip = #{ip}, regdate = sysdate where idx = #{idx}
+	</update>
+	
+	<update id="board_del_upd" parameterType="int">
+		update board set del_info = -1 where idx = #{idx}
+	</update>
+
+</mapper>
+
+
+
+
+
+
+
+
+
+
+
+
