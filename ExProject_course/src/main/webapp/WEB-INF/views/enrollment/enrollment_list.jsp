@@ -17,8 +17,7 @@
 					return;
 				}
 				
-				sendRequest("cancel_enrollment.do", 
-						"studentId=" + studentId + "&courseId=" + courseId, 
+				sendRequest("cancel_enrollment.do", "courseId=" + courseId, 
 						resultFn, "post");
 				
 			}
@@ -28,7 +27,10 @@
 				if( xhr.readyState === 4 && xhr.status === 200 ){
 					
 					let result = xhr.responseText;
-					if( result === 'SUCCESS' ){
+					if( result === 'LOGIN_REQUIRED' ){
+						alert('로그인이 필요합니다');
+						return;
+					}else if( result === 'SUCCESS' ){
 						alert('취소 성공');
 						location.href='enrollment_student.do';
 					}else{

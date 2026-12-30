@@ -13,7 +13,7 @@
 			function send(f){
 				
 				sendRequest("enrollment.do", 
-						courseId="+f.courseId.value,
+						"courseId="+f.courseId.value,
 						resultEnrollment, "post");
 				
 			}

@@ -27,6 +27,7 @@
 		<interceptor>
 			<mapping path="/enrollment.do" />
 			<mapping path="/enrollment_student.do"/>
+			<mapping path="/cancel_enrollment.do"/>
         	<beans:bean class="interceptor.LoginInterceptor" />
 		</interceptor>
 	</interceptors>

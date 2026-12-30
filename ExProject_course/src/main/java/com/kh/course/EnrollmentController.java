@@ -49,6 +49,8 @@ public class EnrollmentController {
 	@RequestMapping("/cancel_enrollment.do")
 	@ResponseBody
 	public String cancelEnrollment( EnrollmentVO vo ) {
+		LoginStudentDTO user = (LoginStudentDTO)session.getAttribute("user");
+		vo.setStudentId(user.getStudentId());
 		try {
 			return enrollmentService.cancelEnrollment(vo).name();
 		} catch (EnrollmentException e) {
