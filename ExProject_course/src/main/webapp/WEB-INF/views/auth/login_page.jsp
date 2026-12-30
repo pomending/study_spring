@@ -30,6 +30,23 @@
 			
 			function resultLogin(){
 				
+				if( xhr.readyState === 4 && xhr.status === 200 ){
+					
+					let res = xhr.responseText;
+					
+					if( res === 'FAILED' ){
+						alert('로그인 실패');
+						return;
+					}else if( res === 'SUCCESS' ){
+						alert('로그인 성공');
+						location.href="course_list.do";
+					}else{
+						alert('알 수 없음');
+						return;
+					}
+					
+				}
+				
 			}
 		</script>
 	</head>

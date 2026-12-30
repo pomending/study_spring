@@ -12,13 +12,13 @@
 		<script>
 			function send(f){
 				
-				if( f.studentId.value == '' ){
-					alert('학생id를 입력하세요');
+				if( ${ empty sessionScope.user } ){
+					alert('로그인을 해야 합니다');
 					return;
 				}
 				
 				sendRequest("enrollment.do", 
-						"studentId="+f.studentId.value+"&courseId="+f.courseId.value,
+						"studentId=${sessionScope.user.studentId}&courseId="+f.courseId.value,
 						resultEnrollment, "post");
 				
 			}
@@ -42,56 +42,56 @@
 			
 			function find(){
 				
-				let studentId = document.getElementById("studentId").value;
-				if(studentId === ''){
-					alert('학생 번호를 입력하세요');
-					return;
-				}
-				
-				location.href='enrollment_student.do?studentId='+studentId;
+				location.href='enrollment_student.do?studentId=${sessionScope.user.studentId}';
 				
 			}
 		</script>
 	</head>
 	
 	<body>
-		<table border="1">
-			<caption>강의목록</caption>
-			<tr>
-				<th>강의명</th>
-				<th>강사</th>
-				<th>시작일</th>
-				<th>종료일</th>
-				<th>수강 정원</th>
-				<th>현재 인원</th>
-				<th>수강 신청</th>
-			</tr>
-			<c:forEach var="vo" items="${ list }">
-			<tr>
-				<td>${ vo.courseName }</td>
-				<td>${ vo.teacherName }</td>
-				<td>
-					${ fnt:split(vo.startDate, " ")[0] }
-				</td>
-				<td>
-					${ fnt:split(vo.endDate, " ")[0] }
-				</td>
-				<td>${ vo.maxStudents }</td>
-				<td>${ vo.presentStudents }</td>
-				<td>
-					<form>
-						<input name="studentId" placeholder="학생id" style="width:50px;"/>
-						<input type="hidden" name="courseId" value="${ vo.courseId }" />
-						<input type="button" value="수강신청" onclick="send(this.form)" />	
-					</form>
-				</td>
-			</tr>
-			</c:forEach>
-		</table>
-		<div>
-			학생 번호 : <input id="studentId" />
-			<input type="button" value="학생의 강의 조회" onclick="find()" />
-			<input type="button" value="로그인" onclick="location.href='login_page.do'" />
+		<div style="width:600px;">
+			<div align="right">
+				<c:if test="${ not empty sessionScope.user }">
+					<span>${ sessionScope.user.studentName }님 안녕하세요</span>
+					<input type="button" value="로그아웃" onclick="location.href='logout.do'" />
+					<input type="button" value="내 강의" onclick="find()" />
+				</c:if>
+				<c:if test="${ empty sessionScope.user }">
+					<input type="button" value="로그인" onclick="location.href='login_page.do'" />
+				</c:if>
+			</div>
+			<table border="1" align="center" width="600">
+				<caption>강의목록</caption>
+				<tr>
+					<th>강의명</th>
+					<th>강사</th>
+					<th>시작일</th>
+					<th>종료일</th>
+					<th>수강 정원</th>
+					<th>현재 인원</th>
+					<th>수강 신청</th>
+				</tr>
+				<c:forEach var="vo" items="${ list }">
+				<tr>
+					<td>${ vo.courseName }</td>
+					<td>${ vo.teacherName }</td>
+					<td>
+						${ fnt:split(vo.startDate, " ")[0] }
+					</td>
+					<td>
+						${ fnt:split(vo.endDate, " ")[0] }
+					</td>
+					<td>${ vo.maxStudents }</td>
+					<td>${ vo.presentStudents }</td>
+					<td align="center">
+						<form>
+							<input type="hidden" name="courseId" value="${ vo.courseId }" />
+							<input type="button" value="수강신청" onclick="send(this.form)" />	
+						</form>
+					</td>
+				</tr>
+				</c:forEach>
+			</table>
 		</div>
 	</body>
 </html>

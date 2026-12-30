@@ -19,6 +19,10 @@
 		<property name="dataSource" ref="ds" />
 	</bean>
 	
+	<bean id="encoderBean" class="org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder">
+	
+	</bean>
+	
 	<bean id="authService" class="service.AuthServiceImpl">
 		<constructor-arg ref="student_DaoBean" />
 		<constructor-arg ref="encoderBean" />
