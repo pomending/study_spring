@@ -23,6 +23,14 @@
 	
 	<context:annotation-config/>
 	
+	<interceptors>
+		<interceptor>
+			<mapping path="/enrollment.do" />
+			<mapping path="/enrollment_student.do"/>
+        	<beans:bean class="interceptor.LoginInterceptor" />
+		</interceptor>
+	</interceptors>
+	
 	<beans:bean class="com.kh.course.CourseController">
 		<beans:constructor-arg ref="course_DaoBean" />
 	</beans:bean>

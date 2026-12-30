@@ -30,7 +30,7 @@
 					let result = xhr.responseText;
 					if( result === 'SUCCESS' ){
 						alert('취소 성공');
-						location.href='enrollment_student.do?studentId='+${studentId};
+						location.href='enrollment_student.do';
 					}else{
 						alert(result);
 						return;

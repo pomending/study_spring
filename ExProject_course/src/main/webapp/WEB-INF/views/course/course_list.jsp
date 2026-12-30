@@ -12,13 +12,8 @@
 		<script>
 			function send(f){
 				
-				if( ${ empty sessionScope.user } ){
-					alert('로그인을 해야 합니다');
-					return;
-				}
-				
 				sendRequest("enrollment.do", 
-						"studentId=${sessionScope.user.studentId}&courseId="+f.courseId.value,
+						courseId="+f.courseId.value,
 						resultEnrollment, "post");
 				
 			}
@@ -28,7 +23,10 @@
 				if( xhr.readyState === 4 && xhr.status === 200 ){
 					
 					let result = xhr.responseText;
-					if( result === 'SUCCESS' ){
+					if( result === 'LOGIN_REQUIRED' ){
+						alert("로그인이 필요합니다");
+						return;
+					}else if( result === 'SUCCESS' ){
 						alert("등록 성공");
 						location.href="course_list.do"
 					}else{
@@ -42,7 +40,7 @@
 			
 			function find(){
 				
-				location.href='enrollment_student.do?studentId=${sessionScope.user.studentId}';
+				location.href='enrollment_student.do';
 				
 			}
 		</script>
