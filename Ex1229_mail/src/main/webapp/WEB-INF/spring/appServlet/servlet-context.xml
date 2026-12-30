@@ -21,8 +21,8 @@
 		<beans:property name="suffix" value=".jsp" />
 	</beans:bean>
 	
-	<context:component-scan base-package="com.kh.mail" />
-	
-	
+	<beans:bean class="com.kh.mail.EmailController">
+		<beans:constructor-arg ref="mss" />
+	</beans:bean>
 	
 </beans:beans>
