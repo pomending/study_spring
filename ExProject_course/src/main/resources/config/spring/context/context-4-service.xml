@@ -19,8 +19,9 @@
 		<property name="dataSource" ref="ds" />
 	</bean>
 	
-	<bean id="authService" class="service.AuthService">
+	<bean id="authService" class="service.AuthServiceImpl">
 		<constructor-arg ref="student_DaoBean" />
+		<constructor-arg ref="encoderBean" />
 	</bean>
 	
 </beans>

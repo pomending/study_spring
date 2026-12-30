@@ -1,9 +1,9 @@
 package service;
 
-import vo.StudentVO;
+import dto.LoginStudentDTO;
 
 public interface AuthService {
 	
-	StudentVO selectStudent(String loginId);
+	LoginStudentDTO login(String loginId, String password);
 
 }

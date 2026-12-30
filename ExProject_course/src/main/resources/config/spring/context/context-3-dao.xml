@@ -15,4 +15,8 @@
 		<constructor-arg ref="sqlSessionBean" />
 	</bean>
 	
+	<bean id="encoderBean" class="org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder">
+	
+	</bean>
+	
 </beans>

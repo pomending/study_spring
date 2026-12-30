@@ -24,7 +24,7 @@
 					return;
 				}
 				
-				sendRequest( "login.do", "loginId=" + id + "&password=" + encodeURIComponent(pw), resultLogin, "post" );
+				sendRequest( "login.do", "loginId=" + encodeURIComponent(id) + "&password=" + encodeURIComponent(pw), resultLogin, "post" );
 				
 			}
 			
