@@ -191,7 +191,7 @@ public class BoardController {
 	}
 	
 	@RequestMapping("/reply_form.do")
-	public String replyForm( int idx, String page, String search, String search_text ) {
+	public String replyForm() {
 		return "board_reply_form";
 	}
 	

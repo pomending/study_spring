@@ -11,4 +11,8 @@
 		<constructor-arg ref="sqlSessionBean" />
 	</bean>
 	
+	<bean id="student_DaoBean" class="dao.StudentDAO">
+		<constructor-arg ref="sqlSessionBean" />
+	</bean>
+	
 </beans>

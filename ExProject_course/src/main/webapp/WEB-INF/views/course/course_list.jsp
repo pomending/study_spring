@@ -91,6 +91,7 @@
 		<div>
 			학생 번호 : <input id="studentId" />
 			<input type="button" value="학생의 강의 조회" onclick="find()" />
+			<input type="button" value="로그인" onclick="location.href='login_page.do'" />
 		</div>
 	</body>
 </html>

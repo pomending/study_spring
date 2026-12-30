@@ -12,10 +12,12 @@
 	<typeAliases>
 		<typeAlias type="vo.CourseVO" alias="course"/>
 		<typeAlias type="vo.EnrollmentVO" alias="enrollment"/>
+		<typeAlias type="vo.StudentVO" alias="student"/>
 	</typeAliases>
 	
 	<mappers>
 		<mapper resource="config/mybatis/mapper/course.xml" />
 		<mapper resource="config/mybatis/mapper/enrollment.xml" />
+		<mapper resource="config/mybatis/mapper/student.xml" />
 	</mappers>
 </configuration>

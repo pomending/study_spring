@@ -2,20 +2,32 @@ package vo;
 
 public class StudentVO {
 	
-	private int StudentId;
-	private String StudentName;
+	private int studentId;
+	private String studentName, loginId, password;
 	
 	public int getStudentId() {
-		return StudentId;
+		return studentId;
 	}
 	public void setStudentId(int studentId) {
-		StudentId = studentId;
+		this.studentId = studentId;
 	}
 	public String getStudentName() {
-		return StudentName;
+		return studentName;
 	}
 	public void setStudentName(String studentName) {
-		StudentName = studentName;
+		this.studentName = studentName;
 	}
-
+	public String getLoginId() {
+		return loginId;
+	}
+	public void setLoginId(String loginId) {
+		this.loginId = loginId;
+	}
+	public String getPassword() {
+		return password;
+	}
+	public void setPassword(String password) {
+		this.password = password;
+	}
+	
 }

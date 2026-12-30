@@ -19,4 +19,8 @@
 		<property name="dataSource" ref="ds" />
 	</bean>
 	
+	<bean id="authService" class="service.AuthService">
+		<constructor-arg ref="student_DaoBean" />
+	</bean>
+	
 </beans>

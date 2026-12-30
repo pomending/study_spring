@@ -29,4 +29,8 @@
 		<beans:constructor-arg ref="enrollmentService" />
 	</beans:bean>
 	
+	<beans:bean class="com.kh.course.AuthController">
+		<beans:constructor-arg ref="authService" />
+	</beans:bean>
+	
 </beans:beans>

@@ -9,7 +9,9 @@ create table teacher(
 
 create table student(
 	student_id NUMBER(9) primary key,
-	student_name VARCHAR2(20) not null
+	student_name VARCHAR2(20) not null,
+	login_id VARCHAR2(50) NOT NULL UNIQUE,
+    password VARCHAR2(100) NOT NULL
 );
 
 create table course(
@@ -43,6 +45,7 @@ create table enrollment(
 	CONSTRAINT pk_enrollment 
 		PRIMARY KEY (student_id, course_id)
 );
+
 
 ALTER TABLE student ADD (
     login_id VARCHAR2(50) UNIQUE,
