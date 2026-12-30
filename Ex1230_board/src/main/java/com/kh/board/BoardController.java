@@ -111,7 +111,7 @@ public class BoardController {
 		
 		//삭제된 글인지 확인
 		if( vo.getDel_info() == -1 ) {
-			return "del_error_page";
+			return "error";
 		}
 		
 		//조회수 증가

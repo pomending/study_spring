@@ -41,15 +41,15 @@ public class BoardDAO {
 	}
 	
 	public int updStep(BoardVO baseVO) {
-		return sqlSession.insert("b.board_upd_step", baseVO);
+		return sqlSession.update("b.board_upd_step", baseVO);
 	}
 	
 	public int update(BoardVO vo) {
-		return sqlSession.insert("b.board_update", vo);
+		return sqlSession.update("b.board_update", vo);
 	}
 	
 	public int delUpd(int idx) {
-		return sqlSession.insert("b.board_del_upd", idx);
+		return sqlSession.update("b.board_del_upd", idx);
 	}
 	
 }

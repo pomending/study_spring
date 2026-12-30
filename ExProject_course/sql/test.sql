@@ -44,7 +44,27 @@ GROUP BY c.course_id, c.course_name,
 ORDER BY c.course_id;
 
 
+UPDATE student
+SET login_id = 'student1', 
+password = '$2a$10$cPhixAddyJucrxmac7b6Eu3meGE/xeqkYBje6hCUs0n2jeJQQTE.q'
+WHERE student_id = 1;
 
+UPDATE student
+SET login_id = 'student2', 
+password = '$2a$10$.f7vRDSg4nFPJ1HsUcFMCuOvphWxgTTx1N6AkH8LOIa9M881LQSOC'
+WHERE student_id = 2;
+
+UPDATE student
+SET login_id = 'student3', 
+password = '$2a$10$qT0osKsea9IcJ53GVExiLOqC6h69tkAKs6QLSX34Dpk7G54ZVHO.a'
+WHERE student_id = 3;
+
+UPDATE student
+SET login_id = 'student4', 
+password = '$2a$10$7hK8hydXSBapvpsmByHeEe.36es9ewJ3KB/l3Z7ax2eTP2rSO7D92'
+WHERE student_id = 4;
+
+commit;
 
 
 

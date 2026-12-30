@@ -10,7 +10,7 @@
 		<script>
 			function modify(f){
 				
-				if( !f.pwd.value == f.ori_pwd.value ){
+				if( f.pwd.value !== f.ori_pwd.value ){
 					alert('비밀번호를 확인하세요');
 					return;
 				}

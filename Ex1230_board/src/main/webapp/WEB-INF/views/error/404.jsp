@@ -8,7 +8,7 @@
 	</head>
 	
 	<body>
-		해당 게시글은 삭제되었습니다.<br>
+		잘못된 접근입니다.<br>
 		<input type="button" value="목록으로" onclick="location.href='list.do'" />
 	</body>
 </html>

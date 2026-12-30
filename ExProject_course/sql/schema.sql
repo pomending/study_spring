@@ -43,3 +43,13 @@ create table enrollment(
 	CONSTRAINT pk_enrollment 
 		PRIMARY KEY (student_id, course_id)
 );
+
+ALTER TABLE student ADD (
+    login_id VARCHAR2(50) UNIQUE,
+    password VARCHAR2(100)
+);
+
+ALTER TABLE student MODIFY (
+	login_id NOT NULL, 
+	password NOT NULL
+);
